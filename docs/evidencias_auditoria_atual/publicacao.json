@@ -1,0 +1,15 @@
+{
+  "data_local": "2026-12-01",
+  "repositorio": "https://github.com/Gui-r-19/tcc-mapeamento-socioespacial-nova-iguacu",
+  "visibilidade": "publico",
+  "branch_principal": "main",
+  "commit_codigo_aprovado": "898c27ef3accc58d2c5f8c71dc7e422f44bf5ffd",
+  "arquivos_verificados": 99,
+  "arvore_remota_igual_commit_local": true,
+  "verificacao_sem_autenticacao": true,
+  "readme_html_renderizado": true,
+  "arquivos_principais_presentes": true,
+  "arquivos_privados_ou_temporarios": [],
+  "resultado": "APROVADO",
+  "observacao": "Registro desta conferencia sera publicado em commit documental posterior, sem alterar fontes ou dados aprovados."
+}

@@ -244,6 +244,33 @@ necessidade de `push --force`.
 
 ## 10. Registro da publicação
 
-Parecer técnico emitido antes da criação do repositório. A execução da publicação
-e a conferência pública serão registradas nesta seção após sua conclusão. Se
-houver falha de publicação, isso não será apresentado como publicação concluída.
+**PUBLICAÇÃO CONCLUÍDA E VERIFICADA**, após o parecer técnico e a revisão do
+conteúdo do commit.
+
+- Repositório: [Gui-r-19/tcc-mapeamento-socioespacial-nova-iguacu](https://github.com/Gui-r-19/tcc-mapeamento-socioespacial-nova-iguacu).
+- Visibilidade: **público**. Branch principal: **main**.
+- Commit das fontes aprovadas:
+  [`898c27ef3accc58d2c5f8c71dc7e422f44bf5ffd`](https://github.com/Gui-r-19/tcc-mapeamento-socioespacial-nova-iguacu/commit/898c27ef3accc58d2c5f8c71dc7e422f44bf5ffd).
+- Criação e push pelo GitHub CLI 2.106.0, obtido da distribuição oficial e
+  conferido pelo SHA-256 publicado. Conta autenticada: `Gui-r-19`. Credencial
+  existente usada somente em memória, sem token em arquivo do projeto ou URL
+  do remoto. O nome foi consultado antes da criação. Não houve push forçado.
+- Conferência anônima da API pública: repositório público, branch main e SHA
+  remoto iguais ao commit local; **99 arquivos com os mesmos caminhos e blobs**
+  do commit revisado; arquivos principais, testes, relatório e CSVs presentes.
+- README retornado como HTML renderizado pelo GitHub, com título, instruções e
+  link do relatório. Página pública também consultada sem autenticação.
+- Revisão independente dos candidatos e nova revisão do índice: nenhum segredo,
+  caminho pessoal, banco, ambiente ou arquivo privado na seleção. Dez padrões
+  de exclusão verificados; 33 hashes de fontes/dados/dependências/monografia
+  conferidos contra os bytes do índice Git. Links locais sem destino ausente;
+  `git diff --cached --check` aprovado.
+
+Este registro e [a evidência de publicação](docs/evidencias_auditoria_atual/publicacao.json)
+são acrescentados em um commit documental posterior à primeira publicação.
+Esse commit não altera as fontes, os dados ou os testes aprovados. A branch main
+contém o commit das fontes acima e o registro documental subsequente.
+
+A única providência editorial no PDF permanece a inserção deste endereço na
+p. 79 pelo autor, conforme seção 8. Limitações de usabilidade, segurança em
+hospedagem, dados e cartografia permanecem expressamente documentadas.
