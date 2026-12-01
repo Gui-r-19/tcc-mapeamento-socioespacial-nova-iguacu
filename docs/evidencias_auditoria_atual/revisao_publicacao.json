@@ -1,0 +1,118 @@
+{
+  "data_local": "2026-12-01",
+  "metodo": "Revisao independente em leitura dos candidatos selecionados por allowlist; nenhum stage, commit ou publicacao realizado por este controle",
+  "escopo": {
+    "arquivos_fixos": [
+      ".gitignore",
+      "README.md",
+      "requirements.txt",
+      "requirements-verificado.txt",
+      "TCC - Guilherme Lima.pdf",
+      "RELATORIO_AUDITORIA_TCC.md",
+      "docs/matriz_requisitos_monografia.md",
+      "docs/auditoria_backend_atual.md",
+      "docs/auditoria_interface_atual.md"
+    ],
+    "padroes": [
+      "*.py na raiz",
+      "static/**",
+      "templates/**",
+      "dados/*.csv",
+      "tests/** sem caches",
+      "docs/capturas/**",
+      "docs/evidencias_auditoria_atual/**"
+    ],
+    "exclusoes": [
+      "instance/**",
+      "entrega/**",
+      "ambientes virtuais",
+      "caches",
+      "bancos e configuracoes privadas",
+      "documentacao historica anterior"
+    ]
+  },
+  "contagens": {
+    "arquivos_examinados_sem_este_registro": 98,
+    "arquivos_textuais_utf8": 50,
+    "arquivos_binarios": 48,
+    "bytes_examinados": 13239391,
+    "extensoes": {
+      "(sem_extensao)": 1,
+      ".cjs": 2,
+      ".css": 2,
+      ".csv": 2,
+      ".geojson": 1,
+      ".html": 3,
+      ".js": 1,
+      ".json": 11,
+      ".md": 5,
+      ".pdf": 1,
+      ".png": 47,
+      ".py": 19,
+      ".txt": 3
+    }
+  },
+  "buscas_textuais": {
+    "categorias": [
+      "token_provedor",
+      "chave_privada",
+      "jwt_literal",
+      "auth_header_valor",
+      "cookie_valor",
+      "caminho_usuario",
+      "email",
+      "hash_senha_literal"
+    ],
+    "achados": [],
+    "valores_sensiveis_registrados": false
+  },
+  "arquivos_sensiveis_ou_temporarios_nos_candidatos": [],
+  "logs_json_atuais": "Revisados; nomes de testes e estados de cookies/credenciais nao sao valores de credenciais. Credenciais de teste sao geradas em memoria. Nenhum token, senha, chave, cookie ou caminho pessoal encontrado nos textos.",
+  "png": {
+    "arquivos": 47,
+    "chunks_textuais_exif": [],
+    "inspecao_visual_adicional": [
+      "1366-login.png",
+      "360-login.png",
+      "1366-painel-administrativo.png",
+      "1366-validacao-csv.png",
+      "docs/capturas/05-painel-administrativo.png",
+      "docs/capturas/06-validacao-csv.png"
+    ],
+    "resultado_visual": "Sem credenciais, cookies, tokens ou caminhos pessoais visiveis nas capturas examinadas"
+  },
+  "pdf": {
+    "arquivo": "TCC - Guilherme Lima.pdf",
+    "sha256": "ec11e087f4af59307fcbeefbb92d5f37887815e73f18311d9d2b91606618a65c",
+    "metodo": "pypdf pelo agente de requisitos; texto completo e metadados examinados, paginas-chave renderizadas no exame academico",
+    "paginas": 105,
+    "criptografado": false,
+    "campos_metadados": [
+      "/Title",
+      "/Producer"
+    ],
+    "xmp_presente": false,
+    "anotacoes": 0,
+    "anexos": 0,
+    "embeddedfiles_presente": false,
+    "javascript_presente": false,
+    "openaction_presente": false,
+    "aa_presente": false,
+    "acroform_presente": false,
+    "padroes_sensiveis_no_texto_metadados": 0,
+    "conteudo_academico_intencional": "Autoria e instituicao",
+    "alterado": false
+  },
+  "resultado_segredos": "APROVADO",
+  "limites": [
+    "Ausencia por padroes nao prova ausencia absoluta de segredo",
+    "Nao houve inspecao visual individual dos 47 PNGs ou de cada pixel das105 paginas",
+    "Conteudo novo ou alterado depois deste controle requer revisao no stage pelo responsavel principal",
+    "Este controle de conteudo nao certifica usabilidade com usuarios, acessibilidade formal ou seguranca de hospedagem externa"
+  ],
+  "revisao_relatorio_final": {
+    "utf8_corrigido": true,
+    "matriz_linhas_requisitos": 25,
+    "segredos_encontrados": 0
+  }
+}

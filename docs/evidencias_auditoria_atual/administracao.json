@@ -1,0 +1,37 @@
+{
+  "navegador": "Chrome/158.0.8127.37",
+  "resultados": [
+    {
+      "largura": 360,
+      "resultado": "APROVADO",
+      "fluxos": [
+        "acesso sem sessão bloqueado",
+        "login incorreto",
+        "login correto",
+        "CSV inválido rejeitado",
+        "prévia não altera base",
+        "cancelamento preserva base",
+        "confirmação disponibiliza 67 registros/2026",
+        "logout bloqueia novo acesso"
+      ],
+      "rolagemHorizontal": false
+    },
+    {
+      "largura": 1366,
+      "resultado": "APROVADO",
+      "fluxos": [
+        "acesso sem sessão bloqueado",
+        "login incorreto",
+        "login correto",
+        "CSV inválido rejeitado",
+        "prévia não altera base",
+        "cancelamento preserva base",
+        "confirmação disponibiliza 67 registros/2026",
+        "logout bloqueia novo acesso"
+      ],
+      "rolagemHorizontal": false
+    }
+  ],
+  "errosJavaScript": [],
+  "isolamento": "Cópia exata dos fontes, SQLite, prévias, configuração e perfil de navegador temporários; credenciais aleatórias mantidas em memória."
+}

@@ -1,0 +1,63 @@
+/* Fallback local dos estilos essenciais do Leaflet 1.x.
+   As camadas e tiles continuam alinhados mesmo se o CSS CDN falhar.
+   A licença do Leaflet (BSD-2-Clause) se aplica aos estilos derivados. */
+.leaflet-container { position:relative; overflow:hidden; background:#dfe8e8; outline-offset:1px; font:12px/1.5 "Helvetica Neue",Arial,Helvetica,sans-serif; }
+.leaflet-pane, .leaflet-map-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow,
+.leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas,
+.leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer {
+  position:absolute; left:0; top:0;
+}
+.leaflet-pane { z-index:400; }
+.leaflet-tile-pane { z-index:200; }
+.leaflet-overlay-pane { z-index:400; }
+.leaflet-shadow-pane { z-index:500; }
+.leaflet-marker-pane { z-index:600; }
+.leaflet-tooltip-pane { z-index:650; }
+.leaflet-popup-pane { z-index:700; }
+.leaflet-map-pane canvas { z-index:100; }
+.leaflet-map-pane svg { z-index:200; }
+.leaflet-container .leaflet-tile, .leaflet-container .leaflet-marker-icon,
+.leaflet-container .leaflet-marker-shadow, .leaflet-container .leaflet-image-layer,
+.leaflet-container .leaflet-pane svg {
+  max-width:none !important; max-height:none !important;
+}
+.leaflet-tile { width:256px; height:256px; visibility:hidden; user-select:none; -webkit-user-drag:none; }
+.leaflet-tile-loaded { visibility:inherit; }
+.leaflet-tile-container { pointer-events:none; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-image-layer,
+.leaflet-pane > svg, .leaflet-pane > canvas { display:block; }
+.leaflet-zoom-animated { transform-origin:0 0; }
+.leaflet-zoom-hide { visibility:hidden; }
+.leaflet-interactive { cursor:pointer; }
+.leaflet-grab { cursor:grab; }
+.leaflet-grabbing { cursor:grabbing; }
+.leaflet-container a { color:#0078a8; }
+.leaflet-container a.leaflet-active { outline:2px solid orange; }
+.leaflet-container .leaflet-overlay-pane svg { pointer-events:auto; }
+.leaflet-top, .leaflet-bottom { position:absolute; z-index:1000; pointer-events:none; }
+.leaflet-top { top:0; } .leaflet-bottom { bottom:0; }
+.leaflet-left { left:0; } .leaflet-right { right:0; }
+.leaflet-control { position:relative; z-index:800; pointer-events:auto; }
+.leaflet-top .leaflet-control { margin-top:10px; }
+.leaflet-bottom .leaflet-control { margin-bottom:10px; }
+.leaflet-left .leaflet-control { margin-left:10px; }
+.leaflet-right .leaflet-control { margin-right:10px; }
+.leaflet-left .leaflet-control { float:left; clear:both; }
+.leaflet-right .leaflet-control { float:right; clear:both; }
+.leaflet-control-zoom, .leaflet-bar { border:2px solid rgba(0,0,0,.15); background-clip:padding-box; border-radius:4px; box-shadow:0 1px 5px rgba(0,0,0,.45); }
+.leaflet-bar a { background-color:white; color:#333; display:block; width:30px; height:30px; line-height:30px; text-align:center; text-decoration:none; border-bottom:1px solid #ccc; font:bold 20px/30px Arial,sans-serif; }
+.leaflet-bar a:first-child { border-top-left-radius:2px; border-top-right-radius:2px; }
+.leaflet-bar a:last-child { border-bottom:0; border-bottom-left-radius:2px; border-bottom-right-radius:2px; }
+.leaflet-bar a:hover { background-color:#f4f4f4; }
+.leaflet-bar a.leaflet-disabled { cursor:default; background:#f4f4f4; color:#bbb; }
+.leaflet-control-attribution { background:rgba(255,255,255,.85); margin:0 !important; padding:0 5px; font:11px/1.5 Arial,sans-serif; color:#333; }
+.leaflet-control-attribution a { text-decoration:none; }
+.leaflet-control-attribution a:hover { text-decoration:underline; }
+.leaflet-control-container .leaflet-bottom.leaflet-right { text-align:right; }
+.leaflet-tooltip { position:absolute; padding:6px; background:white; border:1px solid #fff; border-radius:3px; color:#222; white-space:nowrap; box-shadow:0 1px 3px rgba(0,0,0,.4); pointer-events:none; }
+.leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before, .leaflet-tooltip-right:before { position:absolute; pointer-events:none; border:6px solid transparent; content:""; }
+.leaflet-tooltip-bottom:before { top:-12px; left:50%; margin-left:-6px; border-bottom-color:white; }
+.leaflet-tooltip-top:before { bottom:-12px; left:50%; margin-left:-6px; border-top-color:white; }
+.leaflet-tooltip-left:before { right:-12px; top:50%; margin-top:-6px; border-left-color:white; }
+.leaflet-tooltip-right:before { left:-12px; top:50%; margin-top:-6px; border-right-color:white; }

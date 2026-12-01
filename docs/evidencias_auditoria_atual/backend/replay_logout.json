@@ -1,0 +1,14 @@
+{
+  "metodo": "Experimento com Flask test_client e fixture TestAdministracao em SQLite temporario",
+  "procedimento": [
+    "Autenticar cliente com credenciais aleatorias de teste",
+    "Guardar cookie em memoria antes do logout",
+    "Executar POST /admin/logout com CSRF valido",
+    "Consultar GET /admin no navegador que saiu",
+    "Consultar GET /admin em outro cliente usando a copia anterior do cookie"
+  ],
+  "http_apos_logout_navegador": 303,
+  "http_cookie_anterior_em_outro_cliente": 200,
+  "resultado": "Logout limpa o cookie no navegador; nao revoga uma copia anterior no servidor",
+  "credenciais_ou_cookies_publicados": false
+}

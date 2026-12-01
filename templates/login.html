@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acesso administrativo · Mapeamento socioespacial</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="container admin-header">
+      <a class="admin-brand" href="{{ url_for('inicio') }}" aria-label="Mapeamento socioespacial de Nova Iguaçu: consulta pública">
+        <svg class="brand-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m5 10 10-5 10 5 10-5v25l-10 5-10-5-10 5V10Z" stroke="currentColor" stroke-width="2"/><path d="M15 5v25m10-20v25" stroke="currentColor" stroke-width="2"/></svg>
+        <span><strong>Mapeamento socioespacial de Nova Iguaçu</strong><small>Projeto acadêmico · UFRRJ</small></span>
+      </a>
+      <a class="admin-public-link" href="{{ url_for('inicio') }}">Consulta pública <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container admin-login-main">
+    <section class="panel admin-login-card" aria-labelledby="titulo-login">
+      <span class="admin-eyebrow">Área administrativa</span>
+      <h1 id="titulo-login">Acesso administrativo</h1>
+      <p class="admin-intro">Entre para gerenciar os indicadores sociais do sistema.</p>
+
+      {% if erro %}
+      <div class="admin-alert admin-alert-erro" role="alert">{{ erro }}</div>
+      {% endif %}
+      {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+      <div class="admin-alert admin-alert-{{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">{{ mensagem }}</div>
+      {% endfor %}
+
+      {% if configurado %}
+      <form method="post" action="{{ url_for('admin.login') }}" class="admin-login-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div>
+          <label for="usuario">Nome de usuário</label>
+          <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        </div>
+        <div>
+          <label for="senha">Senha do administrador</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required aria-describedby="ajuda-senha">
+          <p id="ajuda-senha" class="admin-field-help">Acesso restrito ao administrador responsável pela base.</p>
+        </div>
+        <button class="button button-primary" type="submit">Entrar</button>
+      </form>
+      {% else %}
+      <div class="admin-alert admin-alert-aviso" role="status">
+        <strong>Acesso administrativo indisponível</strong>
+        <p>As credenciais administrativas ainda não estão configuradas corretamente.</p>
+      </div>
+      <section id="orientacao-configuracao" class="admin-setup" aria-labelledby="titulo-configuracao">
+        <h2 id="titulo-configuracao">Configuração inicial</h2>
+        <p>No servidor, execute o comando <code>configurar-admin</code> para definir a senha do usuário <code>administrador</code>. Também é possível configurar <code>TCC_ADMIN_PASSWORD_HASH</code> e <code>TCC_SECRET_KEY</code>. Reinicie a aplicação após a configuração.</p>
+        <p>Consulte a seção de administração do <code>README.md</code> do projeto para gerar o hash e configurar as variáveis no PowerShell.</p>
+      </section>
+      {% endif %}
+      <p class="admin-login-back"><a href="{{ url_for('inicio') }}">Voltar à consulta pública</a></p>
+    </section>
+    <p class="admin-login-caption">Sistema de Mapeamento Socioespacial · Nova Iguaçu — RJ</p>
+  </main>
+</body>
+</html>

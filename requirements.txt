@@ -1,0 +1,4 @@
+Flask>=3.0,<4
+pandas>=2.0,<3
+# Versão verificada neste Windows; NumPy 2.5.4 teve DLL bloqueada.
+numpy==2.3.4

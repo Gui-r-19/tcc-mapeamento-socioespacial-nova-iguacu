@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gerenciamento de indicadores · Mapeamento socioespacial</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="container admin-header">
+      <a class="admin-brand" href="{{ url_for('inicio') }}" aria-label="Mapeamento socioespacial de Nova Iguaçu: consulta pública">
+        <svg class="brand-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m5 10 10-5 10 5 10-5v25l-10 5-10-5-10 5V10Z" stroke="currentColor" stroke-width="2"/><path d="M15 5v25m10-20v25" stroke="currentColor" stroke-width="2"/></svg>
+        <span><strong>Mapeamento socioespacial de Nova Iguaçu</strong><small>Projeto acadêmico · UFRRJ</small></span>
+      </a>
+      <nav class="admin-header-actions" aria-label="Navegação administrativa">
+        <a class="admin-public-link" href="{{ url_for('inicio') }}">Consulta pública <span aria-hidden="true">↗</span></a>
+        <form method="post" action="{{ url_for('admin.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="button button-small">Sair</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container admin-main">
+    <div class="admin-page-heading">
+      <div>
+        <span class="admin-eyebrow">Administração</span>
+        <h1>Gerenciamento de indicadores</h1>
+        <p>Importação e atualização da base de indicadores sociais</p>
+      </div>
+      <span class="admin-session-badge"><span aria-hidden="true"></span>Sessão autenticada</span>
+    </div>
+
+    {% if erro %}
+    <div class="admin-alert admin-alert-erro" role="alert">{{ erro }}</div>
+    {% endif %}
+    {% if erros %}
+    <div class="admin-alert admin-alert-erro" role="alert">
+      <strong>O arquivo não foi aprovado</strong>
+      <p>Corrija os problemas indicados e envie o CSV novamente.</p>
+      <ul>{% for mensagem in erros %}<li>{{ mensagem }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+    <div class="admin-alert admin-alert-{{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">{{ mensagem }}</div>
+    {% endfor %}
+
+    <section aria-labelledby="titulo-base" class="admin-current-base">
+      <div class="admin-section-heading"><h2 id="titulo-base">Situação da base atual</h2><span class="pill"><span aria-hidden="true"></span>Dados sintéticos</span></div>
+      <dl class="admin-metrics">
+        <div class="panel"><dt>Bairros cadastrados</dt><dd>{{ situacao.bairros }}</dd></div>
+        <div class="panel"><dt>Registros sociais ativos</dt><dd>{{ situacao.registros }}</dd></div>
+        <div class="panel"><dt>Ano de referência</dt><dd>{{ situacao.ano_referencia if situacao.ano_referencia is not none else '—' }}</dd></div>
+      </dl>
+      <p class="admin-base-note">Indicadores inteiramente sintéticos, para demonstração acadêmica, sem validade estatística.</p>
+    </section>
+
+    <ol class="admin-steps" aria-label="Etapas da importação">
+      <li class="{{ 'is-complete' if previa else 'is-current' }}"{% if not previa %} aria-current="step"{% endif %}><span aria-hidden="true">1</span>Enviar e validar</li>
+      <li class="{{ 'is-current' if previa else '' }}"{% if previa %} aria-current="step"{% endif %}><span aria-hidden="true">2</span>Conferir o resumo</li>
+      <li><span aria-hidden="true">3</span>Confirmar substituição</li>
+    </ol>
+
+    <div class="admin-import-grid">
+      <section class="panel admin-import-panel" aria-labelledby="titulo-importacao">
+        <div class="admin-card-heading">
+          <span class="admin-eyebrow">Etapa 1</span>
+          <h2 id="titulo-importacao">Importação de dados</h2>
+          <p>Selecione o CSV com os indicadores de todos os bairros cadastrados.</p>
+        </div>
+        <form method="post" action="{{ url_for('admin.validar') }}" enctype="multipart/form-data" class="admin-upload-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="admin-file-field">
+            <label for="arquivo">Arquivo CSV</label>
+            <input id="arquivo" name="arquivo" type="file" accept=".csv,text/csv" required aria-describedby="ajuda-arquivo">
+            <p id="ajuda-arquivo" class="admin-field-help">Limite de {{ '%g' | format(limite_upload_mb) }} MiB por envio. A validação não altera a base ativa.</p>
+          </div>
+          <button type="submit" class="button button-primary">Validar arquivo</button>
+        </form>
+      </section>
+
+      <aside class="panel admin-format-panel" aria-labelledby="titulo-formato">
+        <h2 id="titulo-formato">Formato esperado</h2>
+        <ul>
+          <li>CSV em UTF-8, separado por vírgulas e com ponto decimal.</li>
+          <li>Um registro por bairro, com todos os códigos cadastrados exatamente uma vez.</li>
+          <li>Um único ano de referência e todos os campos preenchidos.</li>
+          <li>Percentuais de 0 a 100; contagens inteiras e valores não negativos.</li>
+        </ul>
+        <details class="admin-columns">
+          <summary>Ver as colunas obrigatórias</summary>
+          <ul>{% for coluna in colunas_csv %}<li><code>{{ coluna }}</code></li>{% endfor %}</ul>
+        </details>
+      </aside>
+    </div>
+
+    {% if previa %}
+    <section class="panel admin-preview" aria-labelledby="titulo-previa">
+      <div class="admin-card-heading">
+        <span class="admin-eyebrow">Etapa 2 · Arquivo aprovado</span>
+        <h2 id="titulo-previa">Resumo da validação</h2>
+        <p>Confira o arquivo antes de confirmar a atualização.</p>
+      </div>
+      <dl class="admin-preview-summary">
+        <div class="admin-preview-filename"><dt>Nome do arquivo</dt><dd>{{ previa.nome_arquivo }}</dd></div>
+        <div><dt>Quantidade de registros</dt><dd>{{ previa.registros }}</dd></div>
+        <div><dt>Ano de referência</dt><dd>{{ previa.ano_referencia }}</dd></div>
+        <div><dt>Quantidade de indicadores</dt><dd>{{ previa.indicadores }}</dd></div>
+      </dl>
+      <p class="admin-verified"><span aria-hidden="true">✓</span> Todos os códigos territoriais foram verificados.</p>
+      <p class="admin-preview-expiry">Esta prévia expira {{ previa.expira_em }}.</p>
+      <div class="admin-alert admin-alert-aviso">
+        <strong>A confirmação substituirá toda a base ativa de indicadores.</strong>
+        <p>Nenhum indicador foi alterado nesta prévia. Ao confirmar, o arquivo aprovado será validado novamente antes da gravação.</p>
+      </div>
+      <div class="admin-preview-actions">
+        <form method="post" action="{{ url_for('admin.cancelar') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="button">Cancelar importação</button>
+        </form>
+        <form method="post" action="{{ url_for('admin.confirmar') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="button button-primary">Confirmar substituição</button>
+        </form>
+      </div>
+    </section>
+    {% endif %}
+
+    <footer class="admin-footer">
+      <p>As alterações confirmadas ficam disponíveis na consulta pública ao recarregar a página.</p>
+      <p>Nova Iguaçu — RJ · Sistemas de Informação · UFRRJ</p>
+    </footer>
+  </main>
+</body>
+</html>

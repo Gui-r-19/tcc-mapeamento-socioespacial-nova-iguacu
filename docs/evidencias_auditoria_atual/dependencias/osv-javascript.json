@@ -1,0 +1,22 @@
+[
+  {
+    "consulta": {
+      "package": {
+        "ecosystem": "npm",
+        "name": "leaflet"
+      },
+      "version": "1.9.4"
+    },
+    "resposta": {}
+  },
+  {
+    "consulta": {
+      "package": {
+        "ecosystem": "npm",
+        "name": "chart.js"
+      },
+      "version": "4.4.7"
+    },
+    "resposta": {}
+  }
+]
